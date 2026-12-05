@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home WiFi</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fb;--sf:#fff;--tx:#10203a;--mu:#5d6b82;--ac:#0a9f87;--ac2:#e08a00;--bd:#d9e1ec;--bad:#d0342c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1426;--sf:#15213b;--tx:#e8eefb;--mu:#93a3c0;--ac:#19c3a6;--ac2:#ffb020;--bd:#26365a;--bad:#ff6b61}}
+:root[data-theme="dark"]{--bg:#0c1426;--sf:#15213b;--tx:#e8eefb;--mu:#93a3c0;--ac:#19c3a6;--ac2:#ffb020;--bd:#26365a;--bad:#ff6b61}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Hind,system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:22px;margin:6px 0 2px}h2{font-size:17px;margin:18px 0 8px}
+p{margin:4px 0;color:var(--mu)}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabs button,.sub button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:10px;font:inherit;font-weight:600}
+.tabs button.on,.sub button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sub{display:flex;gap:6px;margin:8px 0;overflow-x:auto}.sub button{white-space:nowrap;flex:0 0 auto;padding:8px 12px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+input,select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;margin:4px 0}
+.btn{width:100%;padding:12px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:700;margin-top:6px}
+.btn.o{background:transparent;color:var(--ac);border:1px solid var(--ac)}.btn.r{background:var(--bad)}
+.sm{width:auto;padding:7px 12px;margin:0}
+.price{color:var(--ac2);font-weight:700;font-size:20px}
+.pill{font-size:13px;padding:2px 9px;border-radius:99px;border:1px solid var(--bd);color:var(--mu)}
+.ok{color:var(--ac)}.bad{color:var(--bad)}
+.msg{padding:10px;border-radius:10px;background:var(--sf);border:1px solid var(--ac);margin:8px 0}
+#qr{display:flex;justify-content:center;background:#fff;padding:10px;border-radius:12px;margin:8px 0}
+.hide{display:none}
+.code{font:700 20px/1 ui-monospace,monospace;letter-spacing:1px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g .card{margin:0}.big{font-size:26px;font-weight:700;line-height:1.2}
+.bars{display:flex;align-items:flex-end;gap:6px;height:80px;margin-top:8px}.bars i{flex:1;background:var(--ac);border-radius:4px 4px 0 0;min-height:3px}
+.brand{position:relative;overflow:hidden;border-left:5px solid var(--bc)}
+.brand::before{content:attr(data-b);position:absolute;right:10px;bottom:-4px;font:italic 800 48px/1 Hind,system-ui,sans-serif;color:var(--bc);opacity:.17;pointer-events:none}
+.brand>*{position:relative}
+.bsnl{--bc:#3b8bff}.airtel{--bc:#ff3355}.jio{--bc:#5b7bff}
+html:root:root:root{--bg:#150d2e;--sf:#231646;--tx:#f6f1ff;--mu:#b3a6d9;--ac:#2ee6a8;--ac2:#ffb02e;--bd:#4a3a8a;--bad:#ff7a8a}
+body{background:radial-gradient(1100px 480px at 50% -8%,#3d2585,transparent 62%),#150d2e;min-height:100vh}
+h1{font-size:27px;font-weight:700;text-shadow:0 3px 0 #0b0618,0 9px 18px rgba(0,0,0,.45)}
+.card{background:linear-gradient(150deg,#2f1f60,#1b1141);border:1px solid #4a3a8a;border-radius:18px;box-shadow:0 7px 0 #0b0618,0 16px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);margin:14px 0}
+.g .card{margin:0 0 7px}
+.btn{background:linear-gradient(#58f2c0,#1ec791);color:#06281d;border-radius:14px;box-shadow:0 5px 0 #0c8d66,0 10px 16px rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}
+.btn:active,.tabs button:active{transform:translateY(4px);box-shadow:0 1px 0 #0c8d66}
+.btn.o{background:transparent;color:#2ee6a8;border:1px solid #2ee6a8;box-shadow:0 4px 0 rgba(46,230,168,.35)}
+.btn.r{background:linear-gradient(#ff8796,#e63950);color:#fff;box-shadow:0 5px 0 #9c1628}
+.tabs button,.sub button{border-radius:14px;box-shadow:0 4px 0 #0b0618;color:var(--tx);background:#2a1a58}
+.tabs button.on,.sub button.on{background:linear-gradient(#58f2c0,#1ec791);color:#06281d}
+.price{color:#ffb02e;font-weight:800;font-size:27px;line-height:1.1;text-shadow:0 2px 0 #7a4a00,0 7px 14px rgba(255,176,46,.35)}
+.hero{display:flex;gap:18px;align-items:center;perspective:700px;margin:8px 0 6px}
+.orb{width:92px;height:92px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite;flex:none}
+.orb i{position:absolute;inset:0;border:4px solid #2ee6a8;border-radius:50%;box-shadow:0 0 16px #2ee6a8aa,inset 0 0 10px #2ee6a855}
+.orb i:nth-child(1){transform:rotateX(72deg)}.orb i:nth-child(2){transform:rotateY(72deg);border-color:#ffb02e;box-shadow:0 0 16px #ffb02eaa}
+.orb i:nth-child(3){transform:scale(.62) rotateX(72deg) rotateY(40deg);border-color:#ff4f8b;box-shadow:0 0 16px #ff4f8baa}
+.orb b{position:absolute;inset:33px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff,#2ee6a8 55%,#0a7f5e);box-shadow:0 0 24px #2ee6a8}
+@keyframes spin{to{transform:rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){.orb{animation:none}}
+.pkc{padding:26px 14px 14px;transform:perspective(700px) rotateX(2deg);transform-style:preserve-3d;transition:transform .15s}
+.pkc .pr{text-align:right;transform:translateZ(36px)}.pkc .pt{font-size:18px}
+.pr s{display:block;color:var(--mu);font-size:14px}
+.pkc>.rib,.pkc>.off{position:absolute;top:0;padding:3px 10px;border-radius:0 0 10px 10px;font-weight:700;font-size:13px;z-index:2}
+.pkc>.rib{left:14px;background:#ffb02e;color:#3a2200;box-shadow:0 4px 0 #8a5a00}
+.pkc>.off{right:14px;background:#ff4f8b;color:#fff;box-shadow:0 4px 0 #9c1850}
+.bon{color:#2ee6a8!important;font-weight:700}.lft{color:#ffb02e!important}
+.chk{display:flex;gap:8px;align-items:center;color:var(--tx)}.chk input{width:auto}
+</style></head><body><main>
+<div class="hero"><div class="orb"><i></i><i></i><i></i><b></b></div><div><h1 id="ttl">Home WiFi</h1><p>तेज़ इंटरनेट · UPI से पेमेंट · तुरंत चालू</p></div></div>
+<div class="tabs"><button id="tc" class="on">ग्राहक</button><button id="ta">एडमिन</button></div>
+<div id="msg"></div>
+
+<section id="cust">
+ <div class="card"><b>वाउचर कोड है?</b>
+  <input id="vc" placeholder="जैसे A1B2C3D4" autocapitalize="characters">
+  <button class="btn" id="act">इंटरनेट चालू करें</button></div>
+ <h2>पैकेज खरीदें</h2><div id="pk"></div>
+ <div id="buy" class="card hide">
+  <div class="row"><b id="bt"></b><span class="price" id="bp"></span></div>
+  <p>इस QR को किसी भी UPI ऐप से स्कैन करें, या नीचे बटन दबाएँ।</p>
+  <div id="qr"></div>
+  <a id="upil"><button class="btn o" type="button">UPI ऐप खोलें</button></a>
+  <p>पेमेंट के बाद अपना नंबर और UTR (12 अंक) भरें।</p>
+  <input id="ph" inputmode="numeric" maxlength="10" placeholder="आपका मोबाइल नंबर">
+  <input id="ut" inputmode="numeric" maxlength="12" placeholder="UTR / Transaction ID">
+  <button class="btn" id="sb">रिक्वेस्ट भेजें</button>
+  <button class="btn o" id="cb">रद्द करें</button></div>
+</section>
+
+<section id="adm" class="hide">
+ <div id="lock" class="card"><b>एडमिन PIN</b><input id="pin" type="password" inputmode="numeric" placeholder="PIN (शुरू में 1234)"><button class="btn" id="lg">खोलें</button></div>
+ <div id="panel" class="hide">
+  <div class="sub" id="st"></div><div id="sv"></div></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const DEF={cfg:{name:"Home WiFi",upi:"yourname@upi",payee:"Home WiFi",wa:"",pin:"1234"},
+ pk:[{id:1,t:"1 दिन",d:1,p:10,s:0},{id:2,t:"7 दिन",d:7,p:40,s:0},{id:3,t:"30 दिन अनलिमिटेड",d:30,p:100,s:0}],
+ rq:[],vo:[],us:[],isp:[{id:1,n:"BSNL",on:true,mbps:100,cost:499},{id:2,n:"Airtel",on:true,mbps:100,cost:699},{id:3,n:"Jio",on:true,mbps:100,cost:399}]};
+let S;try{S=JSON.parse(localStorage.getItem("wifi")||"null")}catch(e){}
+S=S||JSON.parse(JSON.stringify(DEF));S.isp=S.isp||JSON.parse(JSON.stringify(DEF.isp));
+if(!S.j3){S.j3=1;if(!S.isp.some(n=>/jio/i.test(n.n)))S.isp.push({id:3,n:"Jio",on:true,mbps:100,cost:399})}
+if(!S.o3){S.o3=1;S.pk.forEach(k=>{if(k.id===2)Object.assign(k,{m:60,b:1,pop:1});if(k.id===3)Object.assign(k,{m:150,b:3})})}
+const save=()=>{try{localStorage.setItem("wifi",JSON.stringify(S))}catch(e){}};
+const say=(t,bad)=>{$("msg").innerHTML=t?`<div class="msg ${bad?"bad":""}">${t}</div>`:""};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bd=(n,x="")=>{const b=/airtel/i.test(n)?"airtel":/bsnl/i.test(n)?"bsnl":/jio/i.test(n)?"jio":"";return `class="card ${x} ${b?"brand "+b:""}"${b?` data-b="${esc(n)}"`:""}`};
+const eff=k=>{const e=k.oe?new Date(k.oe+"T23:59:59").getTime():0,live=!e||e>=Date.now(),mrp=+k.m||0,off=live&&mrp>k.p;return{p:live?k.p:(mrp||k.p),b:live?(+k.b||0):0,mrp:off?mrp:0,pc:off?Math.round((mrp-k.p)/mrp*100):0,left:e&&live?Math.ceil((e-Date.now())/864e5):0}};
+const pkCard=k=>{const e=eff(k);return `<div ${bd(netN(k.i),"pkc")} data-tilt>${k.pop?`<span class="rib">🔥 सबसे ज़्यादा बिकता</span>`:""}${e.pc?`<span class="off">${e.pc}% छूट</span>`:""}<div class="row"><div><b class="pt">${esc(k.t)}</b><p>${k.s?k.s+" Mbps":"फुल स्पीड"} · <span class="pill">${esc(netN(k.i))} नेट</span></p>${e.b?`<p class="bon">🎁 +${e.b} दिन फ्री</p>`:""}${e.left?`<p class="lft">⏳ ऑफर ${e.left===1?"आज खत्म":e.left+" दिन बचे"}</p>`:""}</div><div class="pr">${e.mrp?`<s>₹${e.mrp}</s>`:""}<div class="price">₹${e.p}</div><button class="btn sm" data-b="${k.id}">खरीदें</button></div></div></div>`};
+const netN=i=>(S.isp.find(n=>n.id===(i||1))||{n:"नेट"}).n;
+const gen=()=>Array.from({length:8},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.random()*32|0]).join("");
+let sel=null,qrObj=null,tab="db",authed=false;
+
+function show(a){$("cust").classList.toggle("hide",a);$("adm").classList.toggle("hide",!a);
+ $("tc").classList.toggle("on",!a);$("ta").classList.toggle("on",a);say("")}
+$("tc").onclick=()=>show(false);$("ta").onclick=()=>show(true);
+
+function drawCust(){$("ttl").textContent=S.cfg.name;
+ $("pk").innerHTML=S.pk.filter(k=>(S.isp.find(n=>n.id===(k.i||1))||{on:true}).on).map(k=>`${pkCard(k)}`).join("")||"<p>अभी कोई पैकेज नहीं है।</p>";
+ document.querySelectorAll("button[data-b]").forEach(b=>b.onclick=()=>openBuy(+b.dataset.b))}
+function openBuy(id){sel=S.pk.find(k=>k.id===id);if(!sel)return;say("");
+ $("buy").classList.remove("hide");const E=eff(sel);$("bt").textContent=sel.t+(E.b?" +"+E.b+" दिन फ्री":"");$("bp").textContent="₹"+E.p;
+ const u=`upi://pay?pa=${encodeURIComponent(S.cfg.upi)}&pn=${encodeURIComponent(S.cfg.payee)}&am=${E.p}&cu=INR&tn=${encodeURIComponent(S.cfg.name)}`;
+ $("upil").href=u;$("qr").innerHTML="";
+ try{new QRCode($("qr"),{text:u,width:190,height:190})}catch(e){$("qr").textContent="QR नहीं बना, UPI ऐप वाला बटन दबाएँ।"}
+ $("buy").scrollIntoView({behavior:"smooth"})}
+$("cb").onclick=()=>{$("buy").classList.add("hide");sel=null};
+$("sb").onclick=()=>{const ph=$("ph").value.trim(),ut=$("ut").value.trim();
+ if(!/^[6-9]\d{9}$/.test(ph))return say("सही 10 अंक का मोबाइल नंबर डालें।",1);
+ if(!/^\d{12}$/.test(ut))return say("UTR 12 अंकों का होना चाहिए।",1);
+ if(S.rq.some(r=>r.ut===ut))return say("यह UTR पहले से जमा है।",1);
+ S.rq.push({id:Date.now(),ph,ut,pk:sel.id,t:sel.t,p:eff(sel).p,b:eff(sel).b,at:new Date().toLocaleString("en-IN"),s:"pending"});save();
+ $("buy").classList.add("hide");$("ph").value=$("ut").value="";
+ say(`रिक्वेस्ट भेज दी गई। एडमिन अप्रूव करके आपको वाउचर कोड भेजेगा${S.cfg.wa?" (WhatsApp: "+esc(S.cfg.wa)+")":""}।`)};
+$("act").onclick=()=>{const c=$("vc").value.trim().toUpperCase(),v=S.vo.find(x=>x.c===c);
+ if(!v)return say("कोड गलत है।",1);
+ if(v.blocked)return say("यह कोड ब्लॉक है।",1);
+ if(v.used)return say("यह कोड पहले इस्तेमाल हो चुका है।",1);
+ const k=S.pk.find(x=>x.id===v.pk)||{};v.used=true;v.at=new Date().toLocaleString("en-IN");
+ S.us.push({id:Date.now(),c,t:v.t,s:k.s||0,i:k.i||1,on:true,ex:Date.now()+v.d*864e5,at:v.at});save();
+ say(`इंटरनेट चालू: ${esc(v.t)}। (राउटर जुड़ने पर यहीं से अनुमति जाएगी)`)};
+
+$("lg").onclick=()=>{if($("pin").value===S.cfg.pin){authed=true;$("lock").classList.add("hide");$("panel").classList.remove("hide");drawAdm()}else say("PIN गलत है।",1)};
+const TABS=[["db","डैशबोर्ड"],["rq","रिक्वेस्ट"],["isp","नेट"],["us","यूज़र"],["vo","वाउचर"],["pk","पैकेज"],["cf","सेटिंग"]];
+function approve(id){const r=S.rq.find(x=>x.id===id),k=S.pk.find(x=>x.id===r.pk)||{d:1,t:r.t};
+ const c=gen();S.vo.push({c,pk:r.pk,t:k.t,d:k.d+(r.b||0),used:false,ph:r.ph});r.s="ok";r.c=c;r.ok=Date.now();save();
+ say(`अप्रूव हुआ। वाउचर कोड: <span class="code">${c}</span> इसे ${esc(r.ph)} पर भेजें।`);drawAdm()}
+function drawAdm(){
+ $("st").innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" class="${tab===k?"on":""}">${n}${k==="rq"&&S.rq.filter(r=>r.s==="pending").length?" ("+S.rq.filter(r=>r.s==="pending").length+")":""}</button>`).join("");
+ document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;drawAdm()});
+ let h="";
+ if(tab==="db"){const D=864e5,t0=new Date().setHours(0,0,0,0),ok=S.rq.filter(r=>r.s==="ok").map(r=>({p:r.p,t:r.ok||r.id,i:(S.pk.find(k=>k.id===r.pk)||{}).i||1})),sum=a=>a.reduce((x,r)=>x+r.p,0),mo=ok.filter(r=>new Date(r.t).getMonth()===new Date().getMonth()),cost=S.isp.filter(n=>n.on).reduce((x,n)=>x+n.cost,0),days=[...Array(7)].map((_,j)=>sum(ok.filter(r=>r.t>=t0-(6-j)*D&&r.t<t0-(5-j)*D))),mx=Math.max(1,...days),pf=sum(mo)-cost;
+  h=`<div class="g"><div class="card"><p>आज की कमाई</p><div class="big price">₹${days[6]}</div></div><div class="card"><p>इस महीने की कमाई</p><div class="big price">₹${sum(mo)}</div></div><div class="card"><p>इंतज़ार रिक्वेस्ट</p><div class="big">${S.rq.filter(r=>r.s==="pending").length}</div></div><div class="card"><p>एक्टिव यूज़र</p><div class="big">${S.us.filter(u=>u.on).length}</div></div></div><div class="card"><div class="row"><b>महीने का मुनाफ़ा</b><span class="price ${pf<0?"bad":""}">₹${pf}</span></div><p>कमाई में से नेट का खर्च ₹${cost} घटाकर</p></div><div class="card"><b>पिछले 7 दिन की कमाई</b><div class="bars">${days.map(v=>`<i style="height:${v/mx*100}%" title="₹${v}"></i>`).join("")}</div></div><h2>नेट कनेक्शन</h2>`+S.isp.map(n=>`<div ${bd(n.n)}><div class="row"><b>${esc(n.n)}</b><span class="pill ${n.on?"ok":"bad"}">${n.on?"चालू":"बंद"}</span></div><p>${n.mbps} Mbps · ₹${n.cost}/महीना</p><p>यूज़र: ${S.us.filter(u=>u.on&&(u.i||1)===n.id).length} · कमाई: ₹${sum(ok.filter(r=>r.i===n.id))}</p></div>`).join("")}
+ if(tab==="isp")h=S.isp.map(n=>`<div class="card"><input data-in="${n.id}" value="${esc(n.n)}"><div class="row"><input data-im="${n.id}" type="number" value="${n.mbps}"><input data-ic="${n.id}" type="number" value="${n.cost}"></div><p>स्पीड (Mbps) · महीने का खर्च (₹)</p><div class="row"><button class="btn sm" data-isv="${n.id}">सेव</button><button class="btn sm o" data-ito="${n.id}">${n.on?"बंद करें":"चालू करें"}</button><button class="btn sm r" data-idl="${n.id}">हटाएँ</button></div></div>`).join("")+`<button class="btn" id="ina">नया नेट जोड़ें (Jio, ACT...)</button><p>बंद किए गए नेट के पैकेज ग्राहक को नहीं दिखेंगे।</p>`;
+ if(tab==="rq")h=S.rq.slice().reverse().map(r=>`<div class="card"><div class="row"><b>${esc(r.t)} · ₹${r.p}</b><span class="pill">${r.s==="pending"?"इंतज़ार":r.s==="ok"?"अप्रूव":"रद्द"}</span></div><p>📱 ${esc(r.ph)} · UTR ${esc(r.ut)}</p><p>${esc(r.at)}</p>${r.c?`<p>कोड: <b class="code">${r.c}</b></p>`:""}${r.s==="pending"?`<div class="row"><button class="btn sm" data-ap="${r.id}">अप्रूव</button><button class="btn sm r" data-rj="${r.id}">रद्द</button></div>`:""}</div>`).join("")||"<p>अभी कोई रिक्वेस्ट नहीं है। UPI ऐप में UTR मिलाकर ही अप्रूव करें।</p>";
+ if(tab==="us")h=S.us.slice().reverse().map(u=>`<div class="card"><div class="row"><b class="code">${u.c}</b><span class="pill ${u.on?"ok":"bad"}">${u.on?"चालू":"ब्लॉक"}</span></div><p>${esc(u.t)} · खत्म: ${new Date(u.ex).toLocaleDateString("en-IN")}</p><div class="row"><select data-sp="${u.id}">${[0,2,5,10,20].map(m=>`<option value="${m}" ${u.s===m?"selected":""}>${m?m+" Mbps":"अनलिमिटेड"}</option>`).join("")}</select><button class="btn sm ${u.on?"r":""}" data-bl="${u.id}">${u.on?"ब्लॉक":"खोलें"}</button></div></div>`).join("")||"<p>अभी कोई एक्टिव यूज़र नहीं है।</p>";
+ if(tab==="vo")h=`<div class="card"><select id="gp">${S.pk.map(k=>`<option value="${k.id}">${esc(k.t)} (₹${k.p})</option>`).join("")}</select><input id="gn" type="number" min="1" max="50" value="1"><button class="btn" id="gv">वाउचर बनाएँ</button></div>`+S.vo.slice().reverse().map(v=>`<div class="card row"><div><span class="code">${v.c}</span><p>${esc(v.t)}</p></div><span class="pill ${v.used?"":"ok"}">${v.used?"इस्तेमाल":"खाली"}</span></div>`).join("");
+ if(tab==="pk")h=S.pk.map(k=>`<div class="card"><input data-n="${k.id}" value="${esc(k.t)}"><div class="row"><input data-d="${k.id}" type="number" value="${k.d}" title="दिन"><input data-p="${k.id}" type="number" value="${k.p}" title="कीमत ₹"><input data-s="${k.id}" type="number" value="${k.s}" title="Mbps (0 = फुल)"></div><p>दिन · कीमत ₹ · Mbps (0 = फुल)</p><select data-i="${k.id}">${S.isp.map(n=>`<option value="${n.id}" ${(k.i||1)===n.id?"selected":""}>${esc(n.n)} नेट</option>`).join("")}</select><p><b>🎁 ऑफर</b> (खाली छोड़ें तो ऑफर नहीं)</p><div class="row"><input data-m="${k.id}" type="number" value="${k.m||""}" placeholder="असली कीमत ₹"><input data-b2="${k.id}" type="number" value="${k.b||""}" placeholder="फ्री दिन"></div><input data-oe="${k.id}" type="date" value="${k.oe||""}"><p>ऑफर की आखिरी तारीख</p><label class="chk"><input data-pp="${k.id}" type="checkbox" ${k.pop?"checked":""}> सबसे ज़्यादा बिकता टैग</label><div class="row"><button class="btn sm" data-sv="${k.id}">सेव</button><button class="btn sm r" data-dl="${k.id}">हटाएँ</button></div></div>`).join("")+`<button class="btn" id="np">नया पैकेज</button>`;
+ if(tab==="cf")h=`<div class="card"><p>WiFi / दुकान का नाम</p><input id="c1" value="${esc(S.cfg.name)}"><p>आपकी UPI ID</p><input id="c2" value="${esc(S.cfg.upi)}"><p>पेमेंट पाने वाले का नाम</p><input id="c3" value="${esc(S.cfg.payee)}"><p>WhatsApp नंबर</p><input id="c4" value="${esc(S.cfg.wa)}"><p>एडमिन PIN</p><input id="c5" value="${esc(S.cfg.pin)}"><button class="btn" id="cs">सेव करें</button></div>`;
+ $("sv").innerHTML=h;
+ const q=s=>document.querySelectorAll(s);
+ q("[data-ap]").forEach(b=>b.onclick=()=>approve(+b.dataset.ap));
+ q("[data-rj]").forEach(b=>b.onclick=()=>{S.rq.find(r=>r.id==b.dataset.rj).s="no";save();drawAdm()});
+ q("[data-sp]").forEach(b=>b.onchange=()=>{S.us.find(u=>u.id==b.dataset.sp).s=+b.value;save()});
+ q("[data-bl]").forEach(b=>b.onclick=()=>{const u=S.us.find(u=>u.id==b.dataset.bl);u.on=!u.on;save();drawAdm()});
+ if($("gv"))$("gv").onclick=()=>{const k=S.pk.find(x=>x.id==$("gp").value);if(!k)return say("पहले पैकेज बनाएँ।",1);for(let i=0;i<Math.min(50,+$("gn").value||1);i++)S.vo.push({c:gen(),pk:k.id,t:k.t,d:k.d,used:false});save();drawAdm()};
+ q("[data-sv]").forEach(b=>b.onclick=()=>{const i=b.dataset.sv,k=S.pk.find(x=>x.id==i);
+  k.t=document.querySelector(`[data-n="${i}"]`).value;k.d=+document.querySelector(`[data-d="${i}"]`).value||1;k.p=+document.querySelector(`[data-p="${i}"]`).value||0;k.s=+document.querySelector(`[data-s="${i}"]`).value||0;k.i=+document.querySelector(`[data-i="${i}"]`).value||1;k.m=+document.querySelector(`[data-m="${i}"]`).value||0;k.b=+document.querySelector(`[data-b2="${i}"]`).value||0;k.oe=document.querySelector(`[data-oe="${i}"]`).value;k.pop=document.querySelector(`[data-pp="${i}"]`).checked;save();say("पैकेज सेव हुआ।");drawCust()});
+ q("[data-dl]").forEach(b=>b.onclick=()=>{S.pk=S.pk.filter(k=>k.id!=b.dataset.dl);save();drawAdm();drawCust()});
+ q("[data-isv]").forEach(b=>b.onclick=()=>{const i=b.dataset.isv,n=S.isp.find(x=>x.id==i),g=a=>document.querySelector(`[data-${a}="${i}"]`).value;n.n=g("in")||"नेट";n.mbps=+g("im")||0;n.cost=+g("ic")||0;save();say("नेट सेव हुआ।");drawCust()});
+ q("[data-ito]").forEach(b=>b.onclick=()=>{const n=S.isp.find(x=>x.id==b.dataset.ito);n.on=!n.on;save();drawAdm();drawCust()});
+ q("[data-idl]").forEach(b=>b.onclick=()=>{S.isp=S.isp.filter(n=>n.id!=b.dataset.idl);save();drawAdm();drawCust()});
+ if($("ina"))$("ina").onclick=()=>{S.isp.push({id:Date.now(),n:"नया नेट",on:true,mbps:50,cost:0});save();drawAdm()};
+ if($("np"))$("np").onclick=()=>{S.pk.push({id:Date.now(),t:"नया पैकेज",d:1,p:10,s:0});save();drawAdm();drawCust()};
+ if($("cs"))$("cs").onclick=()=>{S.cfg={name:$("c1").value||"Home WiFi",upi:$("c2").value.trim(),payee:$("c3").value,wa:$("c4").value.trim(),pin:$("c5").value||"1234"};save();say("सेटिंग सेव हुई।");drawCust()}}
+const pkEl=$("pk");
+pkEl.addEventListener("pointermove",e=>{const c=e.target.closest("[data-tilt]");if(!c||e.pointerType==="touch")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg)`});
+pkEl.addEventListener("pointerout",e=>{const c=e.target.closest("[data-tilt]");if(c)c.style.transform=""});
+drawCust();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</body></html>

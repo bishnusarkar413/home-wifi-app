@@ -1,0 +1,6 @@
+{
+  "appId": "com.homewifi.app",
+  "appName": "Home WiFi",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
