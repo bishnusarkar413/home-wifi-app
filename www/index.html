@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Home WiFi</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
@@ -63,7 +63,9 @@ h1{font-size:27px;font-weight:700;text-shadow:0 3px 0 #0b0618,0 9px 18px rgba(0,
 .pkc>.off{right:14px;background:#ff4f8b;color:#fff;box-shadow:0 4px 0 #9c1850}
 .bon{color:#2ee6a8!important;font-weight:700}.lft{color:#ffb02e!important}
 .chk{display:flex;gap:8px;align-items:center;color:var(--tx)}.chk input{width:auto}
+.lang{display:flex;gap:6px;justify-content:flex-end;margin-top:4px}.lang button{padding:5px 14px;border-radius:99px;border:1px solid var(--bd);background:#2a1a58;color:var(--tx);font:inherit;font-size:14px}.lang button.on{background:var(--ac);color:#06281d;font-weight:700}
 </style></head><body><main>
+<div class="lang"><button id="l_en">English</button><button id="l_hi">हिन्दी</button></div>
 <div class="hero"><div class="orb"><i></i><i></i><i></i><b></b></div><div><h1 id="ttl">Home WiFi</h1><p>तेज़ इंटरनेट · UPI से पेमेंट · तुरंत चालू</p></div></div>
 <div class="tabs"><button id="tc" class="on">ग्राहक</button><button id="ta">एडमिन</button></div>
 <div id="msg"></div>
@@ -226,5 +228,30 @@ drawAdm=function(){_da();const Q=s=>document.querySelectorAll(s),g=(a,i)=>docume
  const cs=$("cs");if(cs)cs.onclick=async()=>{const v={name:$("c1").value||"Home WiFi",upi:$("c2").value.trim(),payee:$("c3").value,wa:$("c4").value.trim()};
   await run(async()=>{await api("/rest/v1/settings?on_conflict=key",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(Object.entries(v).map(([key,value])=>({key,value})))});Object.assign(S.cfg,v);save();say("सेटिंग सेव हुई।");drawCust()})}};
 S.pk=[];drawCust();loadCfg();loadPk();
+</script>
+<script>
+const EXACT={"ग्राहक":"Customer","एडमिन":"Admin","डैशबोर्ड":"Dashboard","रिक्वेस्ट":"Requests","नेट":"Net","यूज़र":"Users","वाउचर":"Vouchers","पैकेज":"Packages","सेटिंग":"Settings","चालू":"Active","बंद":"Off","ब्लॉक":"Blocked","इंतज़ार":"Pending","अप्रूव":"Approved","रद्द":"Rejected","इस्तेमाल":"Used","खाली":"Unused","खरीदें":"Buy","सेव":"Save","सेव करें":"Save","हटाएँ":"Delete","अनलिमिटेड":"Unlimited","ईमेल":"Email","पासवर्ड":"Password"};
+const BTN={"अप्रूव":"Approve","रद्द":"Reject","ब्लॉक":"Block","खोलें":"Unblock"};
+const SUB=[["तेज़ इंटरनेट · UPI से पेमेंट · तुरंत चालू","Fast internet · Pay by UPI · Instant start"],["वाउचर कोड है?","Have a voucher code?"],["जैसे A1B2C3D4","e.g. A1B2C3D4"],["इंटरनेट चालू करें","Start internet"],["पैकेज खरीदें","Buy a package"],["इस QR को किसी भी UPI ऐप से स्कैन करें, या नीचे बटन दबाएँ।","Scan this QR with any UPI app, or tap the button below."],["UPI ऐप खोलें","Open UPI app"],["पेमेंट के बाद अपना नंबर और UTR (12 अंक) भरें।","After paying, enter your number and UTR (12 digits)."],["आपका मोबाइल नंबर","Your mobile number"],["रिक्वेस्ट भेजें","Send request"],["रद्द करें","Cancel"],["एडमिन लॉगिन","Admin login"],["अभी कोई पैकेज नहीं है।","No packages yet."],["🔥 सबसे ज़्यादा बिकता","🔥 Best seller"],["% छूट","% OFF"],["फुल स्पीड","Full speed"],["दिन फ्री","days free"],["दिन बचे","days left"],["ऑफर आज खत्म","Offer ends today"],["ऑफर की आखिरी तारीख","Offer end date"],["(खाली छोड़ें तो ऑफर नहीं)","(leave blank for no offer)"],["ऑफर","Offer"],["सही 10 अंक का मोबाइल नंबर डालें।","Enter a valid 10-digit mobile number."],["UTR 12 अंकों का होना चाहिए।","UTR must be 12 digits."],["रिक्वेस्ट भेज दी गई। एडमिन अप्रूव करके आपको वाउचर कोड भेजेगा","Request sent. The admin will approve it and send you a voucher code"],["यह UTR पहले से जमा है।","This UTR is already submitted."],["रिक्वेस्ट नहीं गई: ","Request failed: "],["कोड डालें।","Enter a code."],["कोड सही है: ","Code is valid: "],["। (इंटरनेट खोलने का काम राउटर से जुड़ने पर पूरा होगा)",". (Internet will switch on once the router is connected)"],["ईमेल और पासवर्ड डालें।","Enter email and password."],["लॉगिन नहीं हुआ: ","Login failed: "],["अप्रूव हुआ। वाउचर कोड: ","Approved. Voucher code: "],["पैकेज सेव हुआ।","Package saved."],["सेटिंग सेव हुई।","Settings saved."],["पहले पैकेज बनाएँ।","Create a package first."],["पैकेज नहीं मिले: ","Could not load packages: "],["QR नहीं बना, UPI ऐप वाला बटन दबाएँ।","QR failed, use the Open UPI app button."],["आज की कमाई","Today's earnings"],["इस महीने की कमाई","This month's earnings"],["इंतज़ार रिक्वेस्ट","Pending requests"],["एक्टिव यूज़र","Active users"],["महीने का मुनाफ़ा","Monthly profit"],["कमाई में से नेट का खर्च ₹","Earnings minus net cost ₹"],[" घटाकर","."],["पिछले 7 दिन की कमाई","Last 7 days earnings"],["नेट कनेक्शन","Net connections"],["/महीना","/month"],["यूज़र: ","Users: "],["कमाई: ","Earnings: "],["कोड: ","Code: "],["अभी कोई रिक्वेस्ट नहीं है। UPI ऐप में UTR मिलाकर ही अप्रूव करें।","No requests yet. Approve only after matching the UTR in your UPI app."],["खत्म: ","Ends: "],["अभी कोई एक्टिव यूज़र नहीं है।","No active users yet."],["वाउचर बनाएँ","Create vouchers"],["दिन · कीमत ₹ · Mbps (0 = फुल)","Days · Price ₹ · Mbps (0 = full)"],["असली कीमत ₹","Original price ₹"],["फ्री दिन","Free days"],["सबसे ज़्यादा बिकता टैग","'Best seller' tag"],["नया पैकेज","New package"],["🎁 ऑफर","🎁 Offer"],["स्पीड (Mbps) · महीने का खर्च (₹)","Speed (Mbps) · Monthly cost (₹)"],["बंद करें","Turn off"],["चालू करें","Turn on"],["नया नेट जोड़ें (Jio, ACT...)","Add new net (Jio, ACT...)"],["बंद किए गए नेट के पैकेज ग्राहक को नहीं दिखेंगे।","Packages of a turned-off net are hidden from customers."],["WiFi / दुकान का नाम","WiFi / shop name"],["आपकी UPI ID","Your UPI ID"],["पेमेंट पाने वाले का नाम","Payee name"],["WhatsApp नंबर","WhatsApp number"],["एडमिन PIN","Admin PIN"]].sort((a,b)=>b[0].length-a[0].length);
+const RX=[[/^रिक्वेस्ट \((\d+)\)$/,"Requests ($1)"],[/^ इसे (\d+) पर भेजें।$/," Send it to $1."],[/ दिन अनलिमिटेड$/," days unlimited"],[/ नेट$/," net"],[/दिन/g,"days"]];
+let LANG="en";try{LANG=localStorage.getItem("lang")||"en"}catch(e){}
+const hi=s=>/[\u0900-\u097F]/.test(s);
+function tr(h,p){const t=h.trim();
+ if(p&&p.tagName==="BUTTON"){if(p.id==="lg"&&t==="खोलें")return"Login";if(BTN[t])return BTN[t]}
+ if(EXACT[t])return EXACT[t];
+ let s=h;for(const[a,b]of SUB)if(s.includes(a))s=s.split(a).join(b);
+ for(const[r,b]of RX)s=s.replace(r,b);return s}
+const REC=new WeakMap();
+function fix(n){const p=n.parentNode;if(!p||p.tagName==="SCRIPT"||p.tagName==="STYLE")return;
+ const v=n.nodeValue;let r=REC.get(n);
+ if(!r||(v!==r.h&&v!==r.e)){if(!hi(v)){REC.delete(n);return}r={h:v,e:tr(v,p)};REC.set(n,r)}
+ const want=LANG==="en"?r.e:r.h;if(v!==want)n.nodeValue=want}
+function walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(fix);
+ (root.querySelectorAll?root.querySelectorAll("[placeholder]"):[]).forEach(el=>{const h=el.dataset.hp||(el.dataset.hp=el.getAttribute("placeholder"));el.setAttribute("placeholder",LANG==="en"?tr(h):h)})}
+new MutationObserver(ms=>ms.forEach(m=>{if(m.type==="characterData")fix(m.target);else m.addedNodes.forEach(n=>{if(n.nodeType===3)fix(n);else if(n.nodeType===1)walk(n)})})).observe(document.body,{childList:true,subtree:true,characterData:true});
+function setLang(l){LANG=l;try{localStorage.setItem("lang",l)}catch(e){}document.documentElement.lang=l;
+ $("l_en").classList.toggle("on",l==="en");$("l_hi").classList.toggle("on",l==="hi");walk(document.body)}
+$("l_en").onclick=()=>setLang("en");$("l_hi").onclick=()=>setLang("hi");
+setLang(LANG);
 </script>
 </body></html>
