@@ -86,7 +86,7 @@ h1{font-size:27px;font-weight:700;text-shadow:0 3px 0 #0b0618,0 9px 18px rgba(0,
 </section>
 
 <section id="adm" class="hide">
- <div id="lock" class="card"><b>एडमिन PIN</b><input id="pin" type="password" inputmode="numeric" placeholder="PIN (शुरू में 1234)"><button class="btn" id="lg">खोलें</button></div>
+ <div id="lock" class="card"><b>एडमिन लॉगिन</b><input id="em" type="email" autocomplete="username" placeholder="ईमेल"><input id="pw" type="password" autocomplete="current-password" placeholder="पासवर्ड"><button class="btn" id="lg">खोलें</button></div>
  <div id="panel" class="hide">
   <div class="sub" id="st"></div><div id="sv"></div></div>
 </section>
@@ -178,4 +178,53 @@ pkEl.addEventListener("pointerout",e=>{const c=e.target.closest("[data-tilt]");i
 drawCust();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const SB="https://znyntdawxmtuknilyryz.supabase.co",KEY="sb_publishable_iz-HSbpSEQy-aTa3m6ti-g_hI7OjyhS";
+let JWT=null;
+const api=async(p,o={})=>{const h={apikey:KEY,"Content-Type":"application/json",...(o.headers||{})};if(JWT)h.Authorization="Bearer "+JWT;const r=await fetch(SB+p,{...o,headers:h}),t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw new Error((j&&(j.message||j.msg||j.error_description))||("त्रुटि "+r.status));return j};
+const fromDb=r=>({id:r.id,t:r.title,d:r.days,p:r.price,m:r.mrp||0,b:r.bonus_days||0,s:r.mbps||0,i:r.isp||1,pop:r.popular,oe:r.offer_end||""});
+const toDb=k=>({title:k.t,days:k.d,price:k.p,mrp:k.m||null,bonus_days:k.b||0,mbps:k.s||0,isp:k.i||1,popular:!!k.pop,offer_end:k.oe||null,active:true});
+const run=async f=>{try{return await f()}catch(e){say(e.message,1)}};
+const PK="/rest/v1/packages?select=*&active=eq.true&order=price";
+const MIN={headers:{Prefer:"return=minimal"}};
+async function loadCfg(){await run(async()=>{(await api("/rest/v1/settings?select=*")).forEach(r=>S.cfg[r.key]=r.value)});drawCust()}
+async function loadPk(){await run(async()=>{S.pk=(await api(PK)).map(fromDb)});drawCust()}
+async function loadAdmin(){await run(async()=>{
+ const [pk,rq,vo]=await Promise.all([api(PK),api("/rest/v1/requests?select=*&order=created_at.desc&limit=200"),api("/rest/v1/vouchers?select=*&limit=300")]);
+ S.pk=pk.map(fromDb);const nm=id=>(S.pk.find(k=>k.id===id)||{}).t||"पैकेज";
+ S.rq=rq.map(r=>({id:r.id,ph:r.phone,ut:r.utr,pk:r.package_id,t:nm(r.package_id),p:r.amount,b:r.bonus_days,at:new Date(r.created_at).toLocaleString("en-IN"),s:r.status==="pending"?"pending":r.status==="approved"?"ok":"no",c:r.voucher,ok:Date.parse(r.created_at)})).reverse();
+ S.vo=vo.map(v=>({c:v.code,pk:v.package_id,t:nm(v.package_id),d:v.days,used:v.used}))});
+ drawAdm()}
+async function approve(id){const r=S.rq.find(x=>x.id===id);if(!r)return;const k=S.pk.find(x=>x.id===r.pk)||{d:1,s:0},c=gen();
+ await run(async()=>{await api("/rest/v1/vouchers",{method:"POST",...MIN,body:JSON.stringify({code:c,package_id:r.pk,days:(k.d||1)+(r.b||0),mbps:k.s||0})});await api("/rest/v1/requests?id=eq."+id,{method:"PATCH",...MIN,body:JSON.stringify({status:"approved",voucher:c})});say(`अप्रूव हुआ। वाउचर कोड: <span class="code">${c}</span> इसे ${esc(r.ph)} पर भेजें।`)});
+ loadAdmin()}
+$("sb").onclick=async()=>{const ph=$("ph").value.trim(),ut=$("ut").value.trim();if(!sel)return;
+ if(!/^[6-9]\d{9}$/.test(ph))return say("सही 10 अंक का मोबाइल नंबर डालें।",1);
+ if(!/^\d{12}$/.test(ut))return say("UTR 12 अंकों का होना चाहिए।",1);
+ const E=eff(sel);
+ try{await api("/rest/v1/requests",{method:"POST",...MIN,body:JSON.stringify({phone:ph,utr:ut,package_id:sel.id,amount:E.p,bonus_days:E.b})});
+  $("buy").classList.add("hide");$("ph").value=$("ut").value="";
+  say("रिक्वेस्ट भेज दी गई। एडमिन अप्रूव करके आपको वाउचर कोड भेजेगा"+(S.cfg.wa?" (WhatsApp: "+esc(S.cfg.wa)+")":"")+"।")}
+ catch(e){say(/duplicate|unique/i.test(e.message)?"यह UTR पहले से जमा है।":"रिक्वेस्ट नहीं गई: "+e.message,1)}};
+$("act").onclick=async()=>{const c=$("vc").value.trim().toUpperCase();if(!c)return say("कोड डालें।",1);
+ const mac=new URLSearchParams(location.search).get("clientmac")||"web";
+ try{const j=await api("/rest/v1/rpc/redeem_voucher",{method:"POST",body:JSON.stringify({p_code:c,p_mac:mac})});
+  if(!j.ok)return say(j.msg,1);
+  say(`कोड सही है: ${j.days} दिन, ${j.mbps?j.mbps+" Mbps":"फुल स्पीड"}। (इंटरनेट खोलने का काम राउटर से जुड़ने पर पूरा होगा)`)}catch(e){say(e.message,1)}};
+$("lg").onclick=async()=>{const e=$("em").value.trim(),p=$("pw").value;if(!e||!p)return say("ईमेल और पासवर्ड डालें।",1);
+ try{const j=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:e,password:p})});JWT=j.access_token;
+  $("lock").classList.add("hide");$("panel").classList.remove("hide");say("");loadAdmin()}catch(x){say("लॉगिन नहीं हुआ: "+x.message,1)}};
+const _da=drawAdm;
+drawAdm=function(){_da();const Q=s=>document.querySelectorAll(s),g=(a,i)=>document.querySelector(`[data-${a}="${i}"]`);
+ Q("[data-rj]").forEach(b=>b.onclick=async()=>{await run(()=>api("/rest/v1/requests?id=eq."+b.dataset.rj,{method:"PATCH",...MIN,body:JSON.stringify({status:"rejected"})}));loadAdmin()});
+ Q("[data-sv]").forEach(b=>b.onclick=async()=>{const i=b.dataset.sv,k={t:g("n",i).value,d:+g("d",i).value||1,p:+g("p",i).value||0,s:+g("s",i).value||0,i:+g("i",i).value||1,m:+g("m",i).value||0,b:+g("b2",i).value||0,oe:g("oe",i).value,pop:g("pp",i).checked};
+  await run(async()=>{await api("/rest/v1/packages?id=eq."+i,{method:"PATCH",...MIN,body:JSON.stringify(toDb(k))});say("पैकेज सेव हुआ।")});loadAdmin()});
+ Q("[data-dl]").forEach(b=>b.onclick=async()=>{await run(()=>api("/rest/v1/packages?id=eq."+b.dataset.dl,{method:"PATCH",...MIN,body:JSON.stringify({active:false})}));loadAdmin()});
+ const np=$("np");if(np)np.onclick=async()=>{await run(()=>api("/rest/v1/packages",{method:"POST",...MIN,body:JSON.stringify({title:"नया पैकेज",days:1,price:10,mbps:0,isp:1,active:true})}));loadAdmin()};
+ const gv=$("gv");if(gv)gv.onclick=async()=>{const k=S.pk.find(x=>x.id==$("gp").value);if(!k)return say("पहले पैकेज बनाएँ।",1);const n=Math.min(50,+$("gn").value||1);
+  await run(()=>api("/rest/v1/vouchers",{method:"POST",...MIN,body:JSON.stringify(Array.from({length:n},()=>({code:gen(),package_id:k.id,days:k.d,mbps:k.s||0})))}));loadAdmin()};
+ const cs=$("cs");if(cs)cs.onclick=async()=>{const v={name:$("c1").value||"Home WiFi",upi:$("c2").value.trim(),payee:$("c3").value,wa:$("c4").value.trim()};
+  await run(async()=>{await api("/rest/v1/settings?on_conflict=key",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(Object.entries(v).map(([key,value])=>({key,value})))});Object.assign(S.cfg,v);save();say("सेटिंग सेव हुई।");drawCust()})}};
+S.pk=[];drawCust();loadCfg();loadPk();
+</script>
 </body></html>
